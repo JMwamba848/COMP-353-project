@@ -1,0 +1,190 @@
+:root {
+    --errorColor: #f00c0e;
+    --validColor: #0add0a;
+}
+
+.modal {
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+}
+
+.modal-content {
+    background: #f4f4f4;
+    width: 60%;
+    margin: 10% auto;
+    box-shadow: 0 5px 8px 0 rgba(0,0,0,0.2), 0 7px 20px 0 rgba(0,0,0,0.2);
+    border: none;
+    /*Why do we need positon and min-height*/
+    position: relative;
+    min-height: 500px;
+
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+}
+
+.close-btn{
+    position: absolute;
+    z-index: 1;
+    top: 2%;
+    right: 3%;
+    font-size: 1.5rem;
+    color: black;
+}
+
+.close-btn:hover {
+    cursor: pointer;
+    color: var(--brightred);
+    transition: all 0.3s;
+}
+
+.modal-content-left {
+    position: relative;
+    border-radius: 0 3px 3px 0;
+    background-image: linear-gradient(90deg, rgba(247, 74, 70, 1) 0%, rgba(240, 43, 0, 1) 100%);
+}
+
+#modal-img {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-content-right {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px 0 0 3px;
+    background-color: #f0efea;
+}
+
+.modal-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-form h1{
+    font-size: 1rem;
+    text-align: start;
+    width: 80%;
+    margin-bottom: 1rem;
+}
+
+.modal-input {
+    display: block;
+    padding-left: 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    width: 100%;
+    height: 2rem;
+    outline: none;
+    border: none;
+    border-radius: 2px;
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.modal-input::placeholder {
+    color: var(--lightgrey);
+}
+
+.form-validation{
+    margin-bottom: 1.5rem;
+    width: 80%;
+} 
+
+.form-validation.error {
+    margin-bottom: 1.5rem;
+    position: relative;
+    border: 1px solid var(--errorColor);
+    border-radius: 2px;
+}
+
+.form-validation.valid {
+    margin-bottom: 0.5rem;
+    position: relative;
+    border: 1px solid var(--validColor);
+    border-radius: 2px;
+}
+
+.form-validation p {
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    color: var(--errorColor);
+    position: absolute;
+    top: 1.5rem;
+    display: none;
+}
+
+.form-validation.error p {
+    display: block;
+}
+
+.modal-input-btn {
+    width: 80%;
+    height: 2rem;
+    font-size: 1rem;
+    background-color: var(--brightred);
+    color: var(--white);
+    border: none;
+    outline: none;
+    border-radius: 2px;
+    position:relative;
+}
+
+.modal-input-btn:hover {
+    cursor: pointer;
+    background-color: var(--lightblue);
+    transition: all 0.4s ease-out;
+}
+
+.modal-input-login {
+    font-size: 0.8rem;
+    width:80%;
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--lightgrey);
+}
+
+.modal-input-login a {
+    color: var(--brightred);
+    text-decoration: none;
+}
+
+@media screen and (max-width: 768px) {
+    .modal-content-left{
+        display: none;;
+    }
+
+    .modal-content {
+        grid-template-columns: auto;
+        margin: 15% auto;
+        width: 70%;
+        height: 75%;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .modal-content {
+        margin: 20% auto;
+        width: 90%;
+        height: 80%;
+    }
+}
